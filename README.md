@@ -7,6 +7,7 @@
 | 영상 | 내용 | 폴더 |
 |---|---|---|
 | [회전하는 블랙홀](https://wantaekchoi.github.io/rendered-universe/blackhole/) | 블랙홀이 빨리 돌수록 달라지는 그림자와 가스 원반 | `blackhole` |
+| [창백한 푸른 점](https://wantaekchoi.github.io/rendered-universe/pale-blue-dot/) | 1990년 우주 탐사선 보이저 1호가 찍은 지구 사진에 담긴 빛을 따라 지구에서 보이저까지 물러나는 길 | `pale-blue-dot` |
 
 영상을 만드는 방법은 각 영상 페이지의 직접 만들기 절에 있습니다.
 
@@ -15,3 +16,7 @@
 - 코드: MIT
 - 회전하는 블랙홀의 영상과 그림: CC BY-SA 4.0. 배경에 [HYG 별 목록](https://codeberg.org/astronexus/hyg)(astronexus, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ko))을 사용했습니다.
 - 회전하는 블랙홀의 가스 무늬와 색: [IakOBiaN/black-hole](https://github.com/IakOBiaN/black-hole)(MIT)
+- 창백한 푸른 점의 영상과 그림: CC BY-SA 4.0. 별에 [HYG 별 목록](https://codeberg.org/astronexus/hyg)(astronexus, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ko))을 사용했습니다.
+- 창백한 푸른 점의 촬영 시각과 측정값: Grzegorz Kot 외, [Pale Blue Selfie](https://github.com/grzeskot/pale-blue-selfie)([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ko))
+- 보이저 1호의 원본 사진(`pale-blue-dot/voyager` 폴더의 세 파일): NASA/JPL-Caltech의 공개 자료를 그대로 넣었습니다. MIT나 CC BY-SA 4.0을 적용하지 않습니다.
+- 창백한 푸른 점의 관측 자료: NASA/JPL의 Horizons, NASA의 Blue Marble Next Generation, NOAA의 GridSat-B1. 공개 자료입니다.
