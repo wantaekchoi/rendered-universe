@@ -26,12 +26,12 @@
 <tr><td>휘어진 공간을 지나는 빛의 길</td><td>12초 만에 회전이 빨라지는 과정. 실제 블랙홀은 이렇게 빨리 변하지 않음</td></tr>
 <tr><td>원반 안쪽 끝의 위치. 색과 밝기를 계산할 때 쓴 가스의 속도</td><td>가스의 무늬와 무늬가 도는 속도, 가스의 온도와 원래 밝기, 원반의 바깥 끝, 두께를 0으로 둔 원반</td></tr>
 <tr><td>가스의 속도와 중력 때문에 변하는 빛의 색과 밝기</td><td>화면의 밝기와 밝은 곳 둘레에 빛이 퍼지는 효과</td></tr>
-<tr><td>배경 별의 위치와 색, 중력 때문에 휘어 보이는 모습</td><td>밤하늘에서 블랙홀을 놓은 위치, 원반과 비교한 별의 밝기</td></tr></table></div>
+<tr><td>배경 별의 위치와 색, 중력 때문에 휘어 보이는 모습</td><td>밤하늘에서 블랙홀을 놓은 위치, 별의 밝기</td></tr></table></div>
 
 <h2>원리</h2>
 <p>카메라에 들어온 빛을 거꾸로 따라갑니다. 화면의 점 하나마다 빛의 길을 되짚어서 그 길이 원반에 닿으면 점에 가스의 색을 칠하고, 하늘까지 이어지면 별의 색을 칠합니다. 블랙홀로 들어가면 검게 둡니다. 회전하는 블랙홀 둘레의 휘어진 공간은 수학자 로이 커(Roy Kerr)가 1963년에 찾은 식으로 계산합니다.</p>
 <p>원반의 안쪽 끝은 가스가 떨어지지 않고 원을 그리며 돌 수 있는 가장 안쪽의 궤도입니다. 이 궤도를 <b>ISCO</b>(innermost stable circular orbit)라고 합니다. 아래 표는 앞의 세 그림에서 본 변화를 숫자로 나타낸 것입니다. 회전축은 블랙홀이 도는 중심선이고 그림에서는 화면 가운데의 세로선입니다. 회전 a가 커질수록 이 궤도가 작아지고 그림자의 왼쪽 끝은 가까워지며 오른쪽 끝은 멀어집니다.</p>
-<p>궤도와 그림자의 크기는 블랙홀의 질량에 비례합니다. 표의 숫자 1은 태양과 질량이 같은 블랙홀이라면 약 1.5km입니다. 물리학에서는 이 길이를 GM/c²으로 씁니다. 계산은 프로그램으로 빛을 따라가서 얻은 값이고 이론은 공식으로 구한 값입니다. 두 값이 비슷하면 빛의 길을 제대로 계산한 것입니다.</p>
+<p>궤도와 그림자의 크기는 블랙홀의 질량에 비례합니다. 표의 숫자 1은 태양과 질량이 같은 블랙홀이라면 약 1.5km입니다. 표에서 계산은 프로그램으로 빛을 따라가서 얻은 값이고 이론은 공식으로 구한 값입니다. 두 값이 비슷하면 빛의 길을 제대로 계산한 것입니다.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="회전에 따른 크기"><table><caption>회전에 따른 크기. 그림자는 원반과 같은 높이에서 볼 때의 값</caption>
 <tr><th scope="col">회전 a</th><th scope="col">ISCO의 반지름</th><th scope="col">회전축에서 그림자 왼쪽 끝까지<br>계산 / 이론</th><th scope="col">회전축에서 그림자 오른쪽 끝까지<br>계산 / 이론</th></tr>
 <tr><th scope="row">0</th><td>6.000</td><td>5.195 / 5.196</td><td>5.195 / 5.196</td></tr>
@@ -40,7 +40,7 @@
 <p>왼쪽 원반이 밝은 것은 구급차가 다가올 때 사이렌 소리가 높게 들리는 것과 같은 <b>도플러 효과</b>(Doppler effect) 때문입니다. 빛도 소리처럼 진동하고, 1초에 진동하는 횟수를 진동수(frequency)라고 합니다. 다가오는 가스의 빛은 진동수가 커져서 더 밝아지고 색이 푸른 쪽으로 바뀝니다. 원래 주황색인 가스는 하얗게 보입니다. 멀어지는 가스의 빛은 진동수가 작아져서 붉고 어둡게 보입니다. 블랙홀의 중력도 빛의 진동수를 낮춥니다. 진동수가 2배가 되면 밝기는 2를 네 번 곱한 16배가 됩니다.</p>
 
 <h2>직접 만들기</h2>
-<p>파이썬 3.11 이상, Git, ffmpeg가 필요합니다. 맥이 아니라면 <code>assemble.py</code>의 글꼴 경로를 컴퓨터에 있는 한글 글꼴 파일로 바꿔야 합니다. 별 목록은 <a href="https://codeberg.org/astronexus/hyg/src/branch/main/data/hyg/CURRENT">HYG 저장소</a>에서 <code>hyg_v44.csv.gz</code> 파일을 내려받습니다. 압축된 파일을 그대로 사용합니다.</p>
+<p>파이썬 3.11 이상, Git, ffmpeg가 필요합니다. 맥이 아니라면 <code>assemble.py</code>의 글꼴 경로를 컴퓨터에 있는 한글 글꼴 파일의 경로로 바꿔야 합니다. 별 목록은 <a href="https://codeberg.org/astronexus/hyg/src/branch/main/data/hyg/CURRENT">HYG 저장소</a>에서 <code>hyg_v44.csv.gz</code> 파일을 내려받습니다. 압축된 파일을 그대로 사용합니다. 브라우저가 압축을 풀었다면 아래 <code>HYG</code>에 <code>.csv</code> 파일의 경로를 적습니다.</p>
 <pre tabindex="0"><code>git clone https://github.com/wantaekchoi/rendered-universe
 git clone https://github.com/IakOBiaN/black-hole
 git -C black-hole checkout da199de
@@ -55,7 +55,7 @@ python kerr.py
 python film.py 0.6 한장.png
 python film.py 영상 frames
 python assemble.py frames 새영상.mp4</code></pre>
-<p><code>kerr.py</code>는 그림자의 크기를 이론값과 비교합니다. <code>film.py</code>는 한 장 또는 전체 장면을 그립니다. 전체 장면을 그리는 데는 시간이 오래 걸립니다. 도중에 멈췄다면 같은 명령을 다시 실행합니다. 이미 그린 장면은 건너뛰고 나머지만 그립니다.</p>
+<p><code>kerr.py</code>는 그림자의 크기를 이론값과 비교합니다. <code>film.py</code>는 한 장 또는 전체 장면을 그립니다. 전체 장면을 그리는 데는 시간이 오래 걸립니다. 도중에 멈췄다면 같은 명령을 다시 실행합니다. 프로그램이 이미 그린 장면은 건너뛰고 나머지만 그립니다.</p>
 
 <h2>출처와 라이선스</h2>
 <ul><li>빛의 길을 계산하는 방법에 참고한 논문: <a href="https://arxiv.org/abs/1502.03808">James 외, Gravitational Lensing by Spinning Black Holes in Astrophysics, and in the Movie Interstellar (2015)</a></li>
