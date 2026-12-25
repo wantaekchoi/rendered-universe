@@ -1,45 +1,46 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>회전하는 블랙홀</title><meta name="description" content="블랙홀의 회전이 빨라지면 모습이 어떻게 달라지는지 계산한 영상"><link rel="icon" href="data:,"><link rel="stylesheet" href="../style.css"></head>
 <body><main><p><a href="../">계산으로 그린 우주</a></p><h1>회전하는 블랙홀</h1>
-<p>블랙홀이 점점 빨리 돌면 둘레의 모습이 어떻게 달라지는지 계산한 영상입니다. 왼쪽 아래의 <b>회전 a</b>는 블랙홀이 도는 정도를 나타냅니다. 0이면 돌지 않고 1이 이론상 한계입니다. 영상에서는 0에서 0.998까지 올라갑니다.</p>
+<p>블랙홀이 점점 빨리 돌면 둘레의 모습이 어떻게 달라지는지 계산한 영상입니다. 영상을 재생하면 왼쪽 아래에 나오는 <b>회전 a</b>는 블랙홀이 도는 정도를 나타냅니다. 0이면 돌지 않고 1이 이론상 한계입니다. 영상에서는 0에서 0.998까지 올라갑니다.</p>
 <figure><video controls loop muted playsinline preload="metadata" poster="spin-0.jpg" width="1280" height="720" src="film.mp4" aria-label="회전 a가 0에서 0.998까지 올라가는 동안 블랙홀과 가스 원반이 변하는 12초 영상, 소리 없음"></video></figure>
 
-<h2>볼 곳</h2>
+<h2>영상에서 볼 것</h2>
 <p>블랙홀 둘레를 도는 뜨거운 가스는 납작한 원반을 이룹니다. 토성의 고리와 비슷한 모양입니다. 카메라는 이 원반을 거의 옆에서 봅니다. 그런데 블랙홀의 중력이 빛의 길을 휘게 만들어서 뒤쪽에 가려졌어야 할 부분까지 보입니다.</p>
 <figure><div class="pic"><img src="spin-0.jpg" width="1280" height="720" alt="회전하지 않는 블랙홀. 번호 1은 가운데의 검은 그림자, 2는 위로 솟은 띠, 3은 아래쪽 띠, 4는 그림자 둘레의 가는 고리, 5는 왼쪽의 밝은 부분">
-<svg viewBox="0 0 1280 720" aria-hidden="true"><line x1="636" y1="135" x2="636" y2="60"/><line x1="636" y1="565" x2="636" y2="650"/><line x1="762" y1="250" x2="960" y2="110"/><line x1="410" y1="345" x2="230" y2="180"/>
+<svg viewBox="0 0 1280 720" aria-hidden="true"><line x1="636" y1="135" x2="636" y2="60"/><line x1="636" y1="565" x2="636" y2="650"/><line x1="751" y1="258" x2="960" y2="110"/><line x1="410" y1="345" x2="230" y2="180"/>
 <circle cx="636" cy="290" r="22"/><text x="636" y="299">1</text><circle cx="636" cy="46" r="22"/><text x="636" y="55">2</text><circle cx="636" cy="664" r="22"/><text x="636" y="673">3</text><circle cx="976" cy="98" r="22"/><text x="976" y="107">4</text><circle cx="214" cy="166" r="22"/><text x="214" y="175">5</text></svg></div><figcaption>회전하지 않을 때(a = 0)</figcaption></figure>
 <ol><li><b>그림자(shadow):</b> 이 방향에서 오는 빛은 블랙홀에 삼켜져서 검게 보입니다.</li>
 <li><b>위로 솟은 띠:</b> 블랙홀 뒤쪽에 있는 원반입니다. 뒤쪽에서 나온 빛이 블랙홀 위로 휘어 넘어와서 솟아 보입니다.</li>
-<li><b>아래쪽 띠:</b> 원반의 아랫면입니다. 아랫면에서 나온 빛이 블랙홀 밑으로 휘어 돌아옵니다.</li>
-<li><b>가는 고리:</b> 블랙홀 바로 옆을 더 크게 돌아 나온 빛입니다. 원반의 모습이 가는 선으로 눌려 보입니다.</li>
+<li><b>아래쪽 띠:</b> 뒤쪽 원반의 아랫면입니다. 아랫면에서 나온 빛이 블랙홀 밑으로 휘어 나와서 보입니다.</li>
+<li><b>가는 고리:</b> 블랙홀 바로 옆에서 더 많이 휘어 돌아 나온 빛입니다. 원반 전체가 가는 선으로 눌려 보입니다.</li>
 <li><b>밝은 왼쪽:</b> 왼쪽의 가스는 카메라 쪽으로 다가오고 오른쪽의 가스는 멀어집니다. 다가오는 쪽의 빛이 더 밝고 푸르게 보입니다.</li></ol>
-<p>회전이 빨라지면 세 가지가 달라집니다.</p>
+<p>블랙홀은 가스와 같은 방향으로 돕니다. 화면에서는 왼쪽이 카메라 쪽으로 다가오고 오른쪽이 멀어지는 방향입니다. 회전이 빨라지면 세 가지가 달라집니다.</p>
 <figure><img src="spin-06.jpg" width="1280" height="720" loading="lazy" alt="회전 a가 0.60인 블랙홀. 원반 안쪽이 그림자에 가까워지고 오른쪽이 어두워졌다"><figcaption>a = 0.60</figcaption></figure>
 <figure><img src="spin-0998.jpg" width="1280" height="720" loading="lazy" alt="회전 a가 0.998인 블랙홀. 그림자의 왼쪽이 눌리고 바로 옆의 원반이 하얗게 빛난다"><figcaption>a = 0.998</figcaption></figure>
 <ul><li><b>원반이 안쪽으로 들어옵니다.</b> 그림자와 원반 사이의 검은 틈이 사라집니다. 블랙홀이 빨리 돌수록 가스가 더 가까운 곳에서도 떨어지지 않고 돌 수 있기 때문입니다.</li>
-<li><b>그림자가 한쪽으로 밀립니다.</b> 회전하는 블랙홀은 둘레의 공간을 함께 끌고 돕니다. 왼쪽을 지나는 빛은 회전과 같은 방향으로 움직여서 더 가까이 지나고도 빠져나옵니다. 그래서 그림자의 왼쪽이 눌린 모양이 됩니다.</li>
+<li><b>그림자가 한쪽으로 밀립니다.</b> 회전하는 블랙홀은 둘레의 공간을 함께 끌고 돕니다. 블랙홀의 왼쪽을 지나 카메라로 오는 빛은 공간이 끌려가는 방향으로 움직입니다. 그래서 블랙홀에 더 가까이 지나가도 삼켜지지 않고 빠져나와서 검은 부분이 왼쪽에서 줄어듭니다. 오른쪽을 지나는 빛은 반대로 거슬러 움직이므로 더 먼 곳에서도 삼켜지고 검은 부분이 오른쪽으로 넓어집니다.</li>
 <li><b>왼쪽과 오른쪽의 밝기 차이가 커집니다.</b> 안쪽의 가스일수록 더 빨리 돌기 때문입니다.</li></ul>
 
 <h2>실제 계산과 꾸민 부분</h2>
 <div class="scroll" tabindex="0" role="region" aria-label="실제 계산과 꾸민 부분"><table><tr><th scope="col">물리 식이나 관측 자료를 쓴 부분</th><th scope="col">꾸민 부분</th></tr>
 <tr><td>휘어진 공간을 지나는 빛의 길</td><td>12초 만에 회전이 빨라지는 과정. 실제 블랙홀은 이렇게 빨리 변하지 않음</td></tr>
-<tr><td>원반의 안쪽 끝과 가스가 도는 속도</td><td>가스의 무늬와 온도, 두께가 없는 얇은 원반</td></tr>
+<tr><td>원반의 안쪽 끝, 색과 밝기를 구할 때 쓴 가스의 속도</td><td>가스의 무늬와 무늬가 도는 속도, 가스의 온도와 원래 밝기, 원반의 바깥 끝, 두께를 0으로 둔 원반</td></tr>
 <tr><td>가스의 속도와 중력 때문에 변하는 빛의 색과 밝기</td><td>화면의 밝기 조절과 빛 번짐</td></tr>
-<tr><td>배경 별의 위치와 색, 중력 때문에 휘어 보이는 모습</td><td>블랙홀을 놓은 자리와 별의 밝기 비율</td></tr></table></div>
+<tr><td>배경 별의 위치와 색, 중력 때문에 휘어 보이는 모습</td><td>밤하늘에서 블랙홀을 놓은 위치, 원반과 비교한 별의 밝기</td></tr></table></div>
 
 <h2>원리</h2>
-<p>카메라에 들어온 빛을 거꾸로 따라갑니다. 화면의 점 하나마다 빛이 어디에서 왔는지 계산하고 원반에 닿으면 가스의 색을, 하늘에 닿으면 별의 색을 칠합니다. 블랙홀에 닿으면 검게 둡니다. 회전하는 블랙홀 둘레의 공간은 <b>커 해</b>(Kerr solution)라는 식으로 나타냅니다.</p>
-<p>원반의 안쪽 끝은 가스가 원을 그리며 안정적으로 돌 수 있는 가장 안쪽의 궤도입니다. 이 궤도를 <b>ISCO</b>(innermost stable circular orbit)라고 합니다. 아래 표의 길이 단위는 GM/c²이고 태양과 질량이 같은 블랙홀이라면 약 1.5km입니다.</p>
+<p>카메라에 들어온 빛을 거꾸로 따라갑니다. 화면의 점 하나마다 빛의 길을 되짚어서 그 길이 원반에 닿으면 점에 가스의 색을 칠하고, 하늘까지 이어지면 별의 색을 칠합니다. 블랙홀로 들어가면 검게 둡니다. 회전하는 블랙홀 둘레의 휘어진 공간은 수학자 로이 커(Roy Kerr)가 1963년에 찾은 식으로 계산합니다.</p>
+<p>원반의 안쪽 끝은 가스가 떨어지지 않고 원을 그리며 돌 수 있는 가장 안쪽의 궤도입니다. 이 궤도를 <b>ISCO</b>(innermost stable circular orbit)라고 합니다. 아래 표를 보면 회전 a가 커질수록 이 궤도가 작아지고 그림자의 왼쪽 끝은 가까워지며 오른쪽 끝은 멀어집니다. 앞에서 본 세 그림과 같은 변화입니다.</p>
+<p>크기는 블랙홀의 질량에 비례합니다. 표의 숫자 1은 태양과 질량이 같은 블랙홀이라면 약 1.5km입니다. 물리학에서는 이 길이를 GM/c²으로 씁니다. 「계산」은 이 영상의 프로그램이 빛을 따라가서 얻은 값이고 「이론」은 공식으로 구한 값입니다. 두 값이 비슷하면 빛의 길을 제대로 계산한 것입니다.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="회전에 따른 크기"><table><caption>회전에 따른 크기. 그림자는 원반과 같은 높이에서 볼 때의 값</caption>
 <tr><th scope="col">회전 a</th><th scope="col">ISCO의 반지름</th><th scope="col">회전축에서 그림자 왼쪽 끝까지<br>계산 / 이론</th><th scope="col">회전축에서 그림자 오른쪽 끝까지<br>계산 / 이론</th></tr>
 <tr><th scope="row">0</th><td>6.000</td><td>5.195 / 5.196</td><td>5.195 / 5.196</td></tr>
 <tr><th scope="row">0.6</th><td>3.829</td><td>3.835 / 3.838</td><td>6.314 / 6.316</td></tr>
 <tr><th scope="row">0.998</th><td>1.237</td><td>2.110 / 2.111</td><td>6.994 / 6.997</td></tr></table></div>
-<p>빛의 색은 진동수의 비 g로 바뀝니다. g는 카메라에 닿은 빛의 진동수를 가스가 낸 빛의 진동수로 나눈 값입니다. 1보다 크면 푸르게, 1보다 작으면 붉게 보이고 전체 밝기는 g의 네제곱에 비례합니다.</p>
+<p>왼쪽 원반이 밝은 것은 구급차가 다가올 때 사이렌 소리가 높게 들리는 것과 같은 <b>도플러 효과</b>(Doppler effect) 때문입니다. 다가오는 가스의 빛은 진동수가 커져서 푸르고 밝게 보이고, 멀어지는 가스의 빛은 진동수가 작아져서 붉고 어둡게 보입니다. 블랙홀의 중력도 빛의 진동수를 낮춥니다. 진동수가 2배가 되면 밝기는 2를 네 번 곱한 16배가 됩니다.</p>
 
 <h2>직접 만들기</h2>
-<p>파이썬, Git, ffmpeg가 필요합니다. <code>assemble.py</code>는 맥에 들어 있는 글꼴을 쓰므로 다른 운영체제에서는 글꼴 경로를 바꿉니다. 별 목록은 <a href="https://codeberg.org/astronexus/hyg">HYG</a>에서 CSV 파일을 내려받습니다. 압축된 <code>.csv.gz</code> 파일도 그대로 쓸 수 있습니다.</p>
+<p>파이썬 3.11 이상, Git, ffmpeg가 필요합니다. <code>assemble.py</code>는 맥에 들어 있는 글꼴을 쓰므로 다른 운영체제에서는 글꼴 경로를 바꿉니다. 별 목록은 <a href="https://codeberg.org/astronexus/hyg/src/branch/main/data/hyg/CURRENT">HYG 저장소</a>에서 <code>hyg_v44.csv.gz</code> 파일을 내려받습니다. 압축은 풀지 않아도 됩니다. 영상은 v4.1로 만들었지만 v4.4를 써도 거의 같은 그림이 나옵니다.</p>
 <pre tabindex="0"><code>git clone https://github.com/wantaekchoi/rendered-universe
 git clone https://github.com/IakOBiaN/black-hole
 git -C black-hole checkout da199de
@@ -49,16 +50,16 @@ source venv/bin/activate
 pip install -r requirements.txt
 
 export BLACKHOLE=../../black-hole
-export HYG=내려받은_별_목록.csv
+export HYG=~/Downloads/hyg_v44.csv.gz
 python kerr.py
 python film.py 0.6 한장.png
 python film.py 영상 frames
-python assemble.py frames film.mp4</code></pre>
+python assemble.py frames 새영상.mp4</code></pre>
 <p><code>kerr.py</code>는 그림자의 크기를 이론값과 비교합니다. <code>film.py</code>는 한 장 또는 전체 장면을 그립니다. 전체 장면은 오래 걸리지만 중간에 멈춰도 같은 명령으로 이어집니다.</p>
 
 <h2>출처와 라이선스</h2>
-<ul><li>빛의 길과 화면의 참고 논문: <a href="https://arxiv.org/abs/1502.03808">James 외, Gravitational Lensing by Spinning Black Holes in Astrophysics, and in the Movie Interstellar (2015)</a></li>
+<ul><li>빛의 길을 계산하는 방법에 참고한 논문: <a href="https://arxiv.org/abs/1502.03808">James 외, Gravitational Lensing by Spinning Black Holes in Astrophysics, and in the Movie Interstellar (2015)</a></li>
 <li>가스의 무늬와 색: <a href="https://github.com/IakOBiaN/black-hole">IakOBiaN/black-hole</a>, MIT 라이선스</li>
-<li>배경 별: <a href="https://codeberg.org/astronexus/hyg">HYG 별 목록</a> v4.1의 8.5등급까지, CC BY-SA 4.0</li>
+<li>배경 별: <a href="https://codeberg.org/astronexus/hyg">HYG 별 목록</a>(astronexus) v4.1에서 8.5등급까지의 별(맨눈으로 보이지 않는 별도 포함), CC BY-SA 4.0</li>
 <li>코드는 MIT 라이선스, 영상과 그림은 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a></li></ul>
 </main></body></html>

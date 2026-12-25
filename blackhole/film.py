@@ -14,7 +14,7 @@ INC, FOV, OUT, SS = 84., 58., 17., 3
 bloom = postprocess.add_bloom
 
 def frame(a, S, W=1280, H=720, t=0.):
-    rin=kerr.isco(a); f=.5*W*SS/math.tan(math.radians(FOV/2)); hit,L,cam,end=kerr.trace(a,math.radians(INC),W*SS,H*SS,f,rin*.98,debris_extent(rin,OUT,.22),.045)
+    rin=kerr.isco(a); f=.5*W*SS/math.tan(math.radians(FOV/2)); hit,L,end=kerr.trace(a,math.radians(INC),W*SS,H*SS,f,rin*.98,debris_extent(rin,OUT,.22),.045)
     n=(hit[...,0]>0).sum(-1); scene=dict(hits_r=hit[...,0].astype(float),hits_phi=hit[...,1].astype(float),n_hits=n,b=L.astype(float),r_cam=kerr.RC,theta_cam=math.radians(INC),max_hits=3,supersample=SS)
     ok=end[...,0]<2; x=np.clip(np.where(ok,end[...,0],0),-1,1); p=end[...,1]; s=np.sqrt(1-x*x); sky=kerr.starlight(np.stack([s*np.cos(p),s*np.sin(p),x],-1),ok,S,f)*STAR*SS*SS
     alphas.clear()

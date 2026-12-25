@@ -20,18 +20,18 @@ def camera(a, ci, si, ex, ey, ez):
     r=RC; D=r*r-2*r+a*a; rho2=r*r+a*a*ci*ci; S2=(r*r+a*a)**2-a*a*D*si*si; S=math.sqrt(S2); rho=math.sqrt(rho2); w=2*a*r/S2; pom=S*si/rho; al=rho*math.sqrt(D)/S
     nr, nth, nph = ez, ey, -ex   # 빛은 보는 방향의 반대로 온다
     E=al+w*pom*nph; L=pom*nph/E; pth=rho*nth/E; Q=pth*pth+ci*ci*(L*L/(si*si)-a*a); P=r*r+a*a-a*L
-    return L, Q, math.sqrt(max(P*P-D*(Q+(L-a)**2),0.))*(1. if nr>0 else -1.), -si*pth, (1-w*L)/al
+    return L, Q, math.sqrt(max(P*P-D*(Q+(L-a)**2),0.))*(1. if nr>0 else -1.), -si*pth
 
 @njit(fastmath=True)
 def turn(a, c, L, u, x): return L/max(1-x*x,1e-12)-a+a*(1+c*u*u)/(1-2*u+a*a*u*u)   # φ'
 
 @njit(parallel=True, fastmath=True)
 def trace(a, inc, W, H, f, rin, rout, eps):
-    """점마다 (원반을 지난 자리 r·φ·L 세 번까지, 끝: 하늘의 x·φ 또는 삼켜짐)"""
-    ci, si = math.cos(inc), math.sin(inc); rp=1+math.sqrt(1-a*a); hit=np.zeros((H,W,3,2),np.float32); LL=np.zeros((H,W),np.float32); cam=np.zeros((H,W),np.float32); end=np.full((H,W,2),9.,np.float32)
+    """점마다 (원반을 지난 자리 r·φ 세 번까지, L, 끝: 하늘의 x·φ 또는 삼켜짐)"""
+    ci, si = math.cos(inc), math.sin(inc); rp=1+math.sqrt(1-a*a); hit=np.zeros((H,W,3,2),np.float32); LL=np.zeros((H,W),np.float32); end=np.full((H,W,2),9.,np.float32)
     for j in prange(H):
         for i in range(W):
-            X=(i+.5-W/2)/f; Y=(H/2-j-.5)/f; n=math.sqrt(X*X+Y*Y+1); L,Q,vr,vx,g=camera(a,ci,si,X/n,Y/n,1/n); LL[j,i]=L; cam[j,i]=g
+            X=(i+.5-W/2)/f; Y=(H/2-j-.5)/f; n=math.sqrt(X*X+Y*Y+1); L,Q,vr,vx=camera(a,ci,si,X/n,Y/n,1/n); LL[j,i]=L
             K=Q+(L-a)**2; B=Q+L*L-a*a; c=a*a-a*L; u=1/RC; w=-vr*u*u; x=ci; ph=0.; k=0; h0=-eps*(.2 if abs(L)<.25 else 1.)/max(3.,.5*math.sqrt(K))   # 거꾸로 간다
             for step in range(20000):
                 h=h0*(max(.0002,math.sqrt(max(1-x*x,0.))) if abs(x)>.9 else 1.); u0,x0,ph0,w0,v0=u,x,ph,w,vx
@@ -46,7 +46,7 @@ def trace(a, inc, W, H, f, rin, rout, eps):
                     t=x0/(x0-x); q=1/max(u0+t*(u-u0),1e-9)
                     if rin<q<rout: hit[j,i,k,0]=q; hit[j,i,k,1]=ph0+t*(ph-ph0); k+=1
                 if u<=0: t=u0/(u0-u); end[j,i,0]=x0+t*(x-x0); end[j,i,1]=ph0+t*(ph-ph0); break
-    return hit, LL, cam, end
+    return hit, LL, end
 
 def bb(T):   # 온도(K)의 빛깔, 밝기는 따로
     T=np.clip(T,900,40000)/100; r=np.where(T<=66,255,329.7*np.clip(T-60,1e-3,None)**-.1332); g=np.where(T<=66,99.47*np.log(T)-161.12,288.1*np.clip(T-60,1e-3,None)**-.0755); bl=np.where(T>=66,255,np.where(T<=19,0,138.5*np.log(np.clip(T-10,1e-3,None))-305.04))
@@ -82,7 +82,7 @@ def edges(a):
 
 def test():
     for a in (0.,.6,.998):
-        W=4001; hit,L,cam,end=trace(a,math.radians(89.999),W,1,.5*W/math.tan(math.radians(14)),1e9,1e9+1,.02); dark=np.where(end[0,:,0]>2)[0]; got=sorted((abs(L[0,dark[0]]),abs(L[0,dark[-1]]))); th=sorted(edges(a)); print('a=%.3f 그림자 양 끝 %.3f %.3f, 이론 %.3f %.3f, 안쪽 안정 궤도 %.3f'%(a,*got,*th,isco(a)))
+        W=4001; hit,L,end=trace(a,math.radians(89.999),W,1,.5*W/math.tan(math.radians(14)),1e9,1e9+1,.02); dark=np.where(end[0,:,0]>2)[0]; got=sorted((abs(L[0,dark[0]]),abs(L[0,dark[-1]]))); th=sorted(edges(a)); print('a=%.3f 그림자 양 끝 %.3f %.3f, 이론 %.3f %.3f, 안쪽 안정 궤도 %.3f'%(a,*got,*th,isco(a)))
         assert all(abs(x-y)<.007 for x,y in zip(got,th))
     assert abs(isco(0)-6)<1e-9 and abs(isco(.998)-1.237)<1e-3
     for a in (0.,.998):   # 축 위를 지나는 빛의 좌우에서 원반 무늬가 이어져야 한다(세로줄 방지)
