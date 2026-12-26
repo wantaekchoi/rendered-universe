@@ -159,7 +159,7 @@ def scene4(P, s):
     for (t, d), col, r, an, word in ((near[i], INK, 9, 'ra', f'100번 가운데 가장 가까울 때 {near[i, 1]:.0f}광년'), (b, VOY, 9, 'la', f'파란 선 {round(b[1], -2):,.0f}광년')):
         q = plot_px(BIG, t, d); P.ring(q, r, col, 4, a * w); P.line([(q[0], 914), (q[0], 960)], col, 2, a * w); P.text((q[0] + (6 if an == 'ra' else -6), 966), word, 42, col, a * w, an)
     caption(P, s, 56, 52, 1790)
-    P.text((BIG[0], 1016), '지나가는 별과 가스 구름은 넣지 않은 계산입니다', 34, DIM, a * span(s, S4 + 5.4, S4 + 6))
+    P.text((BIG[0], 1016), '막대와 나선팔, 지나가는 별, 가스 구름은 넣지 않은 계산입니다', 34, DIM, a * span(s, S4 + 5.4, S4 + 6))
 
 def render(s, words=True, draft=False):
     bg = None

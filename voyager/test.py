@@ -45,6 +45,12 @@ def test_epicycle():
         t = np.linspace(0, 1.3 * T, 20001); e = .5 / c.V0; o = c.Orbit(np.array([[1, 0, 1, 0, 0, 0.], [1, e*kick[0], 1, 0, e*kick[1], 0]])); o.integrate(t, c.POT, method='dop853_c')
         d = c.distance(o, t); k = t > .5 * T; i = np.where(k)[0][d[k].argmin()]; print('   %s: 계산 %.4f억 년, 주전원 근사 %.4f억 년' % (name, t[i] * c.GYR * 10, T * c.GYR * 10)); assert abs(t[i] / T - 1) < .01 and d[i] < .02 * d.max()
 
+def test_bumps():
+    """막대와 나선팔을 빼면 calc.py 와 같은 거리, 넣으면 간격을 반으로 줄여도 같은 때"""
+    import bumps as b
+    t, d, x = c.base(); assert abs(b.one(b.pot(0, 0, 0, []), 50001)[1] - c.nearest3(t, x)[1]) < 1
+    p = b.pot(37.6, 25, 1, np.arange(13.)); x, y = b.one(p, 20001), b.one(p, 40001); print('   막대와 나선팔: %.2f억 년, %.1f광년 (간격 절반: %.2f억 년, %.1f광년)' % (*x[:2], *y[:2])); assert abs(x[0] - y[0]) < .02 and abs(x[1] - y[1]) < 20
+
 def test_values():
     """설명에 적은 거리"""
     t, d, _ = c.base()
