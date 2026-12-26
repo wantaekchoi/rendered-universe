@@ -7,6 +7,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy.interpolate import PchipInterpolator
 import calc as c
+import pathlib; sys.path.insert(0, str(pathlib.Path(__file__).parent.parent)); import captions
 W, H, FPS, SS = 1920, 1080, 30, 2
 S2, S3, S4, END = 14.5, 25., 43.5, 54.; N = int(END * FPS)
 SUN, VOY, EARTH, JUP, SAT, INK, DIM, ESC = (255, 206, 84), (92, 205, 255), (150, 190, 160), (214, 160, 120), (200, 180, 130), (238, 238, 232), (150, 154, 160), (255, 122, 92)
@@ -14,6 +15,11 @@ FONT = '/System/Library/Fonts/AppleSDGothicNeo.ttc'; BOXES = []
 def smooth(x): x = np.clip(x, 0, 1); return x * x * (3 - 2 * x)
 def span(t, a, b): return float(smooth((t - a) / (b - a)))
 def show(t, a, b, e=.5): return span(t, a, a + e) * (1 - span(t, b - e, b))
+CAPS = captions.load('voyager')                        # 자막은 index.html 의 문장
+def caption(P, s, y, z, width):
+    f = ImageFont.truetype(FONT, z, index=4)
+    for a, b, t in CAPS:
+        if a <= s < b or b == END and s >= a: P.text((64, y), '\n'.join(captions.wrap(x, width, f.getlength) for x in t), z, INK, show(s, a, b) if b < END else span(s, a, a + .5))
 
 # ---------- 그리기 ----------
 class Page:
@@ -74,10 +80,7 @@ def scene1(P, s):
     y, m, _ = c.date(j)[:10].split('-'); P.text((64, 850), f'{y}년 {int(m)}월', 60, INK, a * span(s, 1.2, 1.9)); d = np.linalg.norm(vgr(j)) / c.AU; P.text((64, 936), f'태양에서 {d:.{1 if d < 20 else 0}f} AU', 44, VOY, a * span(s, 1.2, 1.9))
     P.text((64, 1002), '1 AU는 지구와 태양 사이의 거리', 34, DIM, a * span(s, 1.2, 1.9))
     P.text((64, 90), '보이저 1호는\n태양 곁으로 돌아올까요?', 64, INK, show(s, -1, 3.0))
-    P.text((64, 90), '목성과 토성의 중력으로\n빨라지고 방향이 꺾였습니다', 54, INK, show(s, 3.2, 7.4))
-    P.text((64, 90), '토성을 지난 뒤로는\n거의 곧게 멀어집니다', 54, INK, show(s, 7.6, 11.1))
-    P.text((64, 90), '원은 빛이 태양에서\n하루 동안 가는 거리입니다\n보이저 1호는 이 원에\n2027년 2월 4일에 닿습니다', 54, INK, show(s, 11.3, S2)); P.text((64, 400), '지구에서 잰 거리는 2026년 11월 18일에\n1광일을 넘었습니다', 36, DIM, show(s, 11.6, S2))
-    P.text((64, 560), '점은 실제보다 크게 그렸습니다', 36, DIM, show(s, .3, 11.1))
+    caption(P, s, 90, 46, 680)
 
 # ---------- 2. 태양의 중력 ----------
 BOX2 = (190, 300, 1800, 900); RMAX, VMAX = 230., 45.
@@ -92,8 +95,7 @@ def scene2(P, s):
     lr = np.log(r[0]) + (np.log(r[-1]) - np.log(r[0])) * smooth((s - S2 - 2.2) / 5.6) if s > S2 + 2.2 else np.log(r[0]); n = max(int(np.searchsorted(r, np.exp(lr))), 1)
     P.line(speed_px(r[:n + 1], v[:n + 1]), VOY, 5, a); p = speed_px(r[min(n, len(r) - 1)], v[min(n, len(r) - 1)]); P.dot(p, 10, VOY, a); P.text((speed_px(32, 0)[0], speed_px(1, 25.5)[1]), '보이저 1호의 속도', 44, VOY, a * span(s, S2 + 5.4, S2 + 6), 'ma')
     w = a * span(s, S2 + 7.6, S2 + 8.2); g = speed_px(1, VINF)[1]; P.dash((x0, g), (x1, g), INK, 2.5, 12, .7 * w); P.text((x1 - 20, g + 12), f'끝까지 남는 속도 초속 {VINF:.1f}km', 42, INK, w, 'ra')
-    P.text((64, 60), '탈출 속도보다 느리면 태양의 중력에 끌려 돌아옵니다\n지구를 떠난 직후의 보이저 1호가 그랬습니다', 52, INK, show(s, S2, S2 + 4.3)); P.text((64, 60), '목성을 지나며 탈출 속도를 넘어섰습니다\n토성에서 한 번 더 빨라졌습니다', 52, INK, show(s, S2 + 4.4, S2 + 7.4))
-    P.text((64, 60), '태양의 중력만으로는 돌아오지 않습니다\n느려져도 초속 16.6km 아래로는 내려가지 않습니다', 52, INK, show(s, S2 + 7.5, S3))
+    caption(P, s, 60, 52, 1790)
 VINF = c.asymptote(*c.voyager_at(c.TODAY))[0]
 
 # ---------- 3. 은하 ----------
@@ -119,7 +121,7 @@ def axes(P, box, a, z=36):
     x0, y0, x1, y1 = box; P.line([(x0, y0), (x0, y1), (x1, y1)], DIM, 2, a)
     for t in range(0, 6): q = plot_px(box, t, 0); P.line([q, (q[0], q[1] + 8)], DIM, 2, a); P.text((q[0], q[1] + 12), f'{t * 10}억 년' if t else '오늘', z, DIM, a, 'ma')
     for d in (0, 30000, 60000): q = plot_px(box, 0, d); P.text((x0 - 14, q[1]), f'{d // 10000}만' if d else '0', z, DIM, a, 'rm'); P.line([(x0, q[1]), (x1, q[1])], (44, 46, 50), 1.5, a if d else 0)
-def years(t): return '오늘' if t < .001 else f'{t * 10:.1f}억 년 뒤' if t < 1 else f'{t * 10:.0f}억 년 뒤'
+def years(t): return '오늘' if t < .001 else f'{round(t * 1e5, -2):,.0f}만 년 뒤' if t < .0095 else f'{t * 10:.1f}억 년 뒤' if t < 1 else f'{t * 10:.0f}억 년 뒤'
 def ly(d): return f'{d:.0f}광년' if d < 1000 else f'{round(d, -2):,.0f}광년' if d < 1e4 else f'{int(d // 1e4)}만 {int(d % 1e4 // 1000) * 1000:,}광년' if d % 1e4 >= 1000 else f'{int(d // 1e4)}만 광년'
 def scene3(P, s):
     a = show(s, S3, S4); t = age(s); T, D, xyz = c.base(); p = at(t); d = float(np.interp(t, T, D)); i = np.searchsorted(T, t)
@@ -134,12 +136,12 @@ def scene3(P, s):
         w = np.array([in_px(seen_from_sun(xyz[:, :, j])) for j in k]); P.line(w, VOY, 3.5, a, (x0, y0, x1, y1), np.linspace(.15, .9, len(k)))
     P.dot(mid, 10, SUN, a); P.text((mid[0] + 18, mid[1] + 10), '태양', 38, SUN, a); inside = np.abs(q).max() < IV - 300
     if inside: P.dot(in_px(q), 9, VOY, a)
-    P.text((mid[0], y1 - 150), '보이저 1호는 창 밖에 있습니다', 36, VOY, a * smooth((np.abs(q).max() - IV) / 800), 'ma')
+    P.text((mid[0], y1 - 150), '보이저 1호는 창 밖으로 나갔습니다', 36, VOY, a * smooth((np.abs(q).max() - IV) / 800), 'ma')
     P.text((x0 + 16, y0 + 12), '태양 둘레를 확대한 창', 36, INK, a); w = 5000 / IV * 310; P.line([(x1 - 24 - w, y1 - 24), (x1 - 24, y1 - 24)], INK, 3, a); P.text((x1 - 24 - w / 2, y1 - 78), '5,000광년', 34, INK, a, 'ma')
     x = 1490; P.text((x, 150), years(t), 58, INK, a); P.text((x, 250), '둘 사이의 거리', 38, DIM, a); P.text((x, 300), ly(d), 56, VOY, a)
-    P.dot((x + 12, 452), 10, SUN, a); P.text((x + 38, 430), '태양', 38, SUN, a); P.dot((x + 12, 512), 10, VOY, a); P.text((x + 38, 490), '보이저 1호', 38, VOY, a); P.text((x, 576), '점은 실제보다\n크게 그렸습니다\n은하의 밝기는\n계산에 쓴 모형의\n질량 분포입니다', 36, DIM, a); P.text((x0 + 16, y1 - 54), '위쪽이 은하 바깥쪽', 34, DIM, a)
+    P.dot((x + 12, 452), 10, SUN, a); P.text((x + 38, 430), '태양', 38, SUN, a); P.dot((x + 12, 512), 10, VOY, a); P.text((x + 38, 490), '보이저 1호', 38, VOY, a); P.text((x0 + 16, y1 - 54), '위쪽이 은하 바깥쪽', 34, DIM, a)
     axes(P, GRAPH, a, 34); P.text((GRAPH[0], 796), '태양과 보이저 1호 사이의 거리(광년)', 34, DIM, a); P.line(plot_px(GRAPH, np.r_[T[:i:20], t], np.r_[D[:i:20], d]), VOY, 3.5, a); P.dot(plot_px(GRAPH, t, d), 8, VOY, a)
-    for u, v, w in ((0, 4.3, '태양도 은하 중심을 돕니다. 보이저 1호도 함께 돕니다'), (4.4, 8.8, '멀어지던 거리가 1억 7천만 년 뒤에 처음으로 줄어듭니다'), (8.9, 13.3, '보이저 1호는 한 바퀴를 도는 데 더 오래 걸려 뒤처집니다'), (13.4, 18.5, '태양이 한 바퀴를 앞지를 무렵 둘은 다시 가까워집니다')): P.text((64, 34), w, 52, INK, show(s, S3 + u, S3 + v, .4))
+    caption(P, s, 34, 52, 1790)
 
 # ---------- 4. 조건을 바꾼 100번 ----------
 @lru_cache
@@ -156,7 +158,7 @@ def scene4(P, s):
     _, _, near = c.runs(); i = near[:, 1].argmin(); b = c.nearest3(T, xyz); w = span(s, S4 + 3.6, S4 + 4.2)
     for (t, d), col, r, an, word in ((near[i], INK, 9, 'ra', f'100번 가운데 가장 가까울 때 {near[i, 1]:.0f}광년'), (b, VOY, 9, 'la', f'파란 선 {round(b[1], -2):,.0f}광년')):
         q = plot_px(BIG, t, d); P.ring(q, r, col, 4, a * w); P.line([(q[0], 914), (q[0], 960)], col, 2, a * w); P.text((q[0] + (6 if an == 'ra' else -6), 966), word, 42, col, a * w, an)
-    P.text((64, 56), '태양의 위치와 속도를 관측 오차만큼\n조금씩 바꾸어 100번 계산했습니다', 52, INK, show(s, S4, S4 + 4.6)); P.text((64, 56), '태양 곁으로는 돌아오지 않습니다\n함께 은하를 돌며 가까워졌다 멀어졌다 합니다', 56, INK, span(s, S4 + 4.7, S4 + 5.2))
+    caption(P, s, 56, 52, 1790)
     P.text((BIG[0], 1016), '지나가는 별과 가스 구름은 넣지 않은 계산입니다', 34, DIM, a * span(s, S4 + 5.4, S4 + 6))
 
 def render(s, words=True, draft=False):

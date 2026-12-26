@@ -16,6 +16,7 @@
 
 - 코드: MIT
 - 회전하는 블랙홀의 영상과 그림: CC BY-SA 4.0. 배경에 [HYG 별 목록](https://codeberg.org/astronexus/hyg)(astronexus, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ko))을 사용했습니다.
+- 회전하는 블랙홀에 나오는 M87 블랙홀의 실제 사진: [EHT Collaboration](https://www.eso.org/public/images/eso1907a/)([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ko)). 이 사진에는 CC BY-SA 4.0을 적용하지 않습니다.
 - 회전하는 블랙홀의 가스 무늬와 색: [IakOBiaN/black-hole](https://github.com/IakOBiaN/black-hole)(MIT)
 - 창백한 푸른 점의 영상과 그림: CC BY-SA 4.0. 별에 [HYG 별 목록](https://codeberg.org/astronexus/hyg)(astronexus, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ko))을 사용했습니다.
 - 창백한 푸른 점의 촬영 시각과 측정값: Grzegorz Kot 외, [Pale Blue Selfie](https://github.com/grzeskot/pale-blue-selfie)([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ko))

@@ -2,10 +2,10 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>회전하는 블랙홀</title><meta name="description" content="블랙홀의 회전이 빨라지면 모습이 어떻게 달라지는지 계산한 영상"><link rel="icon" href="data:,"><link rel="stylesheet" href="../style.css"></head>
 <body><main><p><a href="../">계산으로 그린 우주</a></p><h1>회전하는 블랙홀</h1>
 <p>블랙홀이 점점 빨리 돌면 둘레의 모습이 어떻게 달라지는지 계산한 영상입니다. 영상을 재생하면 왼쪽 아래에 나오는 <b>회전 a</b>는 블랙홀이 도는 정도를 나타냅니다. 0이면 돌지 않고 1이 이론상 한계입니다. 영상에서는 0에서 0.998까지 올라갑니다.</p>
-<figure><video controls loop muted playsinline preload="metadata" poster="spin-0.jpg" width="1280" height="720" src="film.mp4" aria-label="회전 a가 0에서 0.998까지 올라가는 동안 블랙홀과 가스 원반이 변하는 12초 영상, 소리 없음"></video></figure>
+<figure><video controls loop playsinline preload="metadata" poster="spin-0.jpg" width="1280" height="720" src="film.mp4" aria-label="회전 a가 0에서 0.998까지 올라가는 동안 블랙홀과 가스 원반이 변하고 실제 블랙홀 사진과 비교하는 27초 영상, 잔잔한 음악"></video></figure>
 
 <h2>영상에서 보이는 것</h2>
-<p>블랙홀 둘레를 도는 뜨거운 가스는 납작한 원반을 이룹니다. 토성의 고리와 비슷한 모양입니다. 카메라는 이 원반을 거의 옆에서 봅니다. 그런데 블랙홀의 중력이 빛의 길을 휘게 만들어서 블랙홀에 가려야 할 뒤쪽까지 보입니다.</p>
+<p>블랙홀 둘레를 도는 뜨거운 가스는 납작한 원반을 이룹니다. 토성의 고리와 비슷한 모양입니다. 카메라는 이 원반을 거의 옆에서 봅니다. 그런데 <span data-cap="0.4-3.9">블랙홀의 중력이 빛을 휘게 해서 뒤쪽에 있는 가스 원반까지 보입니다.</span></p>
 <figure><div class="pic"><img src="spin-0.jpg" width="1280" height="720" alt="회전하지 않는 블랙홀. 번호 1은 가운데의 검은 그림자, 2는 위로 솟은 띠, 3은 아래쪽 띠, 4는 그림자 둘레의 가는 고리, 5는 왼쪽의 밝은 부분">
 <svg viewBox="0 0 1280 720" aria-hidden="true"><line x1="636" y1="135" x2="636" y2="60"/><line x1="636" y1="565" x2="636" y2="650"/><line x1="751" y1="258" x2="960" y2="110"/><line x1="410" y1="345" x2="230" y2="180"/>
 <circle cx="636" cy="290" r="22"/><text x="636" y="299">1</text><circle cx="636" cy="46" r="22"/><text x="636" y="55">2</text><circle cx="636" cy="664" r="22"/><text x="636" y="673">3</text><circle cx="976" cy="98" r="22"/><text x="976" y="107">4</text><circle cx="214" cy="166" r="22"/><text x="214" y="175">5</text></svg></div><figcaption>회전하지 않을 때(a = 0)</figcaption></figure>
@@ -17,16 +17,24 @@
 <p>블랙홀은 가스와 같은 방향으로 돕니다. 화면에서는 왼쪽이 카메라 쪽으로 다가오고 오른쪽이 멀어지는 방향입니다. 회전이 빨라지면 세 가지가 달라집니다.</p>
 <figure><img src="spin-06.jpg" width="1280" height="720" loading="lazy" alt="회전 a가 0.60인 블랙홀. 원반 안쪽이 그림자에 가까워지고 오른쪽이 어두워졌다"><figcaption>a = 0.60</figcaption></figure>
 <figure><img src="spin-0998.jpg" width="1280" height="720" loading="lazy" alt="회전 a가 0.998인 블랙홀. 그림자의 왼쪽이 눌리고 바로 옆의 원반이 하얗게 빛난다"><figcaption>a = 0.998</figcaption></figure>
-<ul><li><b>원반이 안쪽으로 들어옵니다.</b> 그림자와 원반 사이의 검은 틈이 사라집니다. 블랙홀이 빨리 돌수록 가스가 더 가까운 곳에서도 떨어지지 않고 돌 수 있기 때문입니다.</li>
-<li><b>그림자가 한쪽으로 밀립니다.</b> 회전하는 블랙홀은 둘레의 공간을 함께 끌고 돕니다. 블랙홀의 왼쪽을 지나 카메라로 오는 빛은 공간이 끌려가는 방향으로 움직입니다. 그래서 블랙홀에 더 가까이 지나가도 삼켜지지 않고 빠져나와서 검은 부분이 왼쪽에서 줄어듭니다. 오른쪽을 지나는 빛은 반대로 거슬러 움직이므로 더 멀리 지나가도 삼켜져서 검은 부분이 오른쪽으로 넓어집니다.</li>
-<li><b>왼쪽과 오른쪽의 밝기 차이가 커집니다.</b> 원반이 더 안쪽까지 들어오는데 안쪽의 가스일수록 더 빨리 돌기 때문입니다.</li></ul>
+<ul><li><b><span data-cap="4.2-7.8">블랙홀이 빨리 돌수록 원반이 안쪽으로 들어옵니다.</span></b> <span data-cap="4.2-7.8">가운데의 검은 그림자와 원반 사이의 틈이 사라집니다.</span> 회전이 빨라지면 가스가 더 가까운 곳에서도 떨어지지 않고 돌 수 있기 때문입니다.</li>
+<li><b><span data-cap="8-11.8">그림자가 한쪽으로 밀립니다.</span></b> 회전하는 블랙홀은 둘레의 공간을 함께 끌고 돕니다. 블랙홀의 왼쪽을 지나 카메라로 오는 빛은 공간이 끌려가는 방향으로 움직입니다. 그래서 블랙홀에 더 가까이 지나가도 삼켜지지 않고 빠져나와서 검은 부분이 왼쪽에서 줄어듭니다. 오른쪽을 지나는 빛은 반대로 거슬러 움직이므로 더 멀리 지나가도 삼켜져서 검은 부분이 오른쪽으로 넓어집니다.</li>
+<li><b><span data-cap="8-11.8">왼쪽과 오른쪽의 밝기 차이가 커집니다.</span></b> 원반이 더 안쪽까지 들어오는데 안쪽의 가스일수록 더 빨리 돌기 때문입니다.</li></ul>
+
+<h2>실제 블랙홀 사진과 비교</h2>
+<p><span data-cap="12.2-17">지구에서 약 5,500만 광년 떨어진 은하 M87의 가운데에는 태양보다 약 65억 배 무거운 블랙홀이 있습니다.</span> <span data-cap="20.8-27">2019년 4월 사건지평선망원경(Event Horizon Telescope) 연구진이 이 블랙홀의 사진을 공개했습니다.</span> <span data-cap="20.8-27">사람이 처음으로 찍은 블랙홀 사진입니다.</span> 세계 곳곳에 있는 전파 망원경 여덟 대를 함께 써서 찍었습니다.</p>
+<figure><img src="m87.jpg" width="1280" height="720" loading="lazy" alt="왼쪽은 계산해서 흐리게 만든 M87 블랙홀, 오른쪽은 2019년에 공개된 실제 사진. 둘 다 가운데가 어두운 주황색 고리이고 아래쪽이 더 밝다"><figcaption>왼쪽은 계산한 모습, 오른쪽은 실제 사진. 사진: EHT Collaboration, CC BY 4.0</figcaption></figure>
+<p>영상의 뒷부분은 이 블랙홀을 지구에서 보는 각도로 계산한 것입니다. <span data-cap="17-20.8">실제 망원경이 볼 수 있는 만큼 흐리게 하면 가는 선은 사라지고 두툼한 고리만 남습니다.</span> 고리의 아래쪽이 밝은 것은 그쪽의 가스가 지구 쪽으로 다가오기 때문입니다.</p>
+<p>계산한 고리의 지름은 39.6마이크로각초이고 사진에서 잰 지름은 42 ± 3마이크로각초입니다. 마이크로각초(microarcsecond)는 하늘에서 크기를 재는 각도의 단위로 1도의 36억분의 1입니다. ± 뒤의 숫자는 측정의 오차이고 계산한 값은 이 범위 안에 있습니다.</p>
+<p>두 그림의 밝은 부분은 모양이 다릅니다. 실제 가스는 소용돌이치며 뭉치고 흩어지는데 이 계산에서는 고르게 퍼진 얇은 원반으로 두었습니다. 블랙홀의 회전 a는 0.94로 정했습니다. 두 그림의 주황색은 전파의 세기를 나타내려고 입힌 색입니다.</p>
 
 <h2>계산한 부분과 임의로 정한 부분</h2>
 <div class="scroll" tabindex="0" role="region" aria-label="계산한 부분과 임의로 정한 부분"><table><tr><th scope="col">물리 공식과 관측 자료로 계산한 부분</th><th scope="col">임의로 정한 부분</th></tr>
-<tr><td>휘어진 공간을 지나는 빛의 길</td><td>12초 만에 회전이 빨라지는 과정. 실제 블랙홀은 이렇게 빨리 변하지 않음</td></tr>
+<tr><td>휘어진 공간을 지나는 빛의 길</td><td>10초 만에 회전이 빨라지는 과정. 실제 블랙홀은 이렇게 빨리 변하지 않음</td></tr>
 <tr><td>원반 안쪽 끝의 위치. 색과 밝기를 계산할 때 쓴 가스의 속도</td><td>가스의 무늬와 무늬가 도는 속도, 가스의 온도와 원래 밝기, 원반의 바깥 끝, 두께를 0으로 둔 원반</td></tr>
 <tr><td>가스의 속도와 중력 때문에 변하는 빛의 색과 밝기</td><td>화면의 밝기와 밝은 곳 둘레에 빛이 퍼지는 효과</td></tr>
-<tr><td>배경 별의 위치와 색, 중력 때문에 휘어 보이는 모습</td><td>밤하늘에서 블랙홀을 놓은 위치, 별의 밝기</td></tr></table></div>
+<tr><td>배경 별의 위치와 색, 중력 때문에 휘어 보이는 모습</td><td>밤하늘에서 블랙홀을 놓은 위치, 별의 밝기</td></tr>
+<tr><td>M87 블랙홀의 고리의 크기와 밝은 쪽</td><td>M87 장면의 색, 회전 a, 가스의 밝기가 퍼진 모양</td></tr></table></div>
 
 <h2>원리</h2>
 <p>카메라에 들어온 빛을 거꾸로 따라갑니다. 화면의 점 하나마다 빛의 길을 되짚어서 그 길이 원반에 닿으면 점에 가스의 색을 칠하고, 하늘까지 이어지면 별의 색을 칠합니다. 블랙홀로 들어가면 검게 둡니다. 회전하는 블랙홀 둘레의 휘어진 공간은 수학자 로이 커(Roy Kerr)가 1963년에 찾은 식으로 계산합니다.</p>
@@ -40,7 +48,7 @@
 <p>왼쪽 원반이 밝은 것은 구급차가 다가올 때 사이렌 소리가 높게 들리는 것과 같은 <b>도플러 효과</b>(Doppler effect) 때문입니다. 빛도 소리처럼 진동하고, 1초에 진동하는 횟수를 진동수(frequency)라고 합니다. 다가오는 가스의 빛은 진동수가 커져서 더 밝아지고 색이 푸른 쪽으로 바뀝니다. 원래 주황색인 가스는 하얗게 보입니다. 멀어지는 가스의 빛은 진동수가 작아져서 붉고 어둡게 보입니다. 블랙홀의 중력도 빛의 진동수를 낮춥니다. 진동수가 2배가 되면 밝기는 2를 네 번 곱한 16배가 됩니다.</p>
 
 <h2>직접 만들기</h2>
-<p>파이썬 3.11 이상, Git, ffmpeg가 필요합니다. 맥이 아니라면 <code>assemble.py</code>의 글꼴 경로를 컴퓨터에 있는 한글 글꼴 파일의 경로로 바꿔야 합니다. 별 목록은 <a href="https://codeberg.org/astronexus/hyg/src/branch/main/data/hyg/CURRENT">HYG 저장소</a>에서 <code>hyg_v44.csv.gz</code> 파일을 내려받습니다. 압축된 파일을 그대로 사용합니다. 브라우저가 압축을 풀었다면 아래 <code>HYG</code>에 <code>.csv</code> 파일의 경로를 적습니다.</p>
+<p>파이썬 3.11 이상, Git, curl, ffmpeg가 필요합니다. 맥이 아니라면 <code>assemble.py</code>와 <code>m87_film.py</code>의 글꼴 경로를 컴퓨터에 있는 한글 글꼴 파일의 경로로 바꿔야 합니다. 별 목록은 <a href="https://codeberg.org/astronexus/hyg/src/branch/main/data/hyg/CURRENT">HYG 저장소</a>에서 <code>hyg_v44.csv.gz</code> 파일을 내려받습니다. 압축된 파일을 그대로 사용합니다. 브라우저가 압축을 풀었다면 아래 <code>HYG</code>에 <code>.csv</code> 파일의 경로를 적습니다.</p>
 <pre tabindex="0"><code>git clone https://github.com/wantaekchoi/rendered-universe
 git clone https://github.com/IakOBiaN/black-hole
 git -C black-hole checkout da199de
@@ -54,12 +62,19 @@ export HYG=~/Downloads/hyg_v44.csv.gz
 python kerr.py
 python film.py 0.6 한장.png
 python film.py 영상 frames
-python assemble.py frames 새영상.mp4</code></pre>
-<p><code>kerr.py</code>는 그림자의 크기를 이론값과 비교합니다. <code>film.py</code>는 한 장 또는 전체 장면을 그립니다. 전체 장면을 그리는 데는 시간이 오래 걸립니다. 도중에 멈췄다면 같은 명령을 다시 실행합니다. 프로그램이 이미 그린 장면은 건너뛰고 나머지만 그립니다.</p>
+python assemble.py frames 앞.mp4
+
+curl -L -o 사진.jpg https://cdn.eso.org/images/large/eso1907a.jpg
+python m87.py .
+python m87_film.py . 사진.jpg 앞.mp4 화면.mp4
+python sound.py 27 음악.wav
+ffmpeg -i 화면.mp4 -i 음악.wav -c:v copy -af loudnorm=I=-16:TP=-1.5 -ar 48000 -c:a aac -shortest 새영상.mp4</code></pre>
+<p><code>kerr.py</code>는 그림자의 크기를 이론값과 비교합니다. <code>film.py</code>는 한 장 또는 전체 장면을 그립니다. 전체 장면을 그리는 데는 시간이 오래 걸립니다. 도중에 멈췄다면 같은 명령을 다시 실행합니다. 프로그램이 이미 그린 장면은 건너뛰고 나머지만 그립니다. <code>m87.py</code>는 M87의 블랙홀을 계산하고 <code>m87_film.py</code>는 실제 사진과 비교하는 장면과 자막을 붙입니다. <code>sound.py</code>는 음악을 만듭니다.</p>
 
 <h2>출처와 라이선스</h2>
 <ul><li>빛의 길을 계산하는 방법에 참고한 논문: <a href="https://arxiv.org/abs/1502.03808">James 외, Gravitational Lensing by Spinning Black Holes in Astrophysics, and in the Movie Interstellar (2015)</a></li>
 <li>가스의 무늬와 색: <a href="https://github.com/IakOBiaN/black-hole">IakOBiaN/black-hole</a>, MIT 라이선스</li>
 <li>배경 별: <a href="https://codeberg.org/astronexus/hyg">HYG 별 목록</a>(astronexus) v4.1에서 8.5등급까지의 별(맨눈으로 보이지 않는 별도 포함), CC BY-SA 4.0</li>
+<li>M87 블랙홀의 사진: <a href="https://www.eso.org/public/images/eso1907a/">EHT Collaboration</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko">CC BY 4.0</a>. 이 사진에는 아래의 CC BY-SA 4.0을 적용하지 않습니다.</li>
 <li>코드는 MIT 라이선스, 영상과 그림은 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a></li></ul>
 </main></body></html>

@@ -17,7 +17,8 @@ def ramp(x, e=.14):
     """0→1. 양 끝에서만 천천히 떠나고 멈추고 가운데는 고르다"""
     x = np.clip(x, 0, 1); f = lambda y: np.where(y < e, y*y/(2*e), y - e/2); return np.where(x < .5, f(x), 1 - e - f(1 - x)) / (1 - e)
 def span(t, a, b): return smooth((t - a) / (b - a))
-def dist(t): return float(np.exp(np.log(D0) + np.log(g.DIST / D0) * ramp((t - T['go']) / (T['stop'] - T['go']))))      # 로그 거리로 고르게
+def leave(x, c=.85): x = np.clip(x, 0, 1); return np.where(x < c, x*x/c, 1 - (1 - x)**2/(1 - c))     # 점점 빨라지다가 끝의 15% 에서 멈춘다
+def dist(t): return float(np.exp(np.log(D0) + np.log(g.DIST / D0) * leave((t - T['go']) / (T['stop'] - T['go']))))      # 1초에 멀어지는 배율이 점점 커진다
 def focal(t): return float(np.exp(np.log(F0) + np.log(S1 / IFOV / F0) * ramp((t - T['zoom']) / (T['near'] - T['zoom']))))
 
 # ---------- 지구 ----------
@@ -119,15 +120,8 @@ def man(v):
 def light(s):
     if s < 60: return f'{s:.2f}초' if s < 10 else f'{s:.0f}초'
     return f'{int(s//60)}분 {int(s%60)}초' if s < 3600 else f'{int(s//3600)}시간 {int(s%3600//60)}분'
-WORDS = [(.6, 6.5, '서울은 1990년 2월 14일 아침 8시 12분입니다\n이 순간 지구를 떠난 빛이 보이저 1호로 갑니다'),
-         (12.2, 16.6, '이제 지구가 점으로 보입니다\n별이 보이도록 노출을 늘립니다'),
-         (18.6, 24.6, '오른쪽에서 들어오는 빛은 태양입니다\n눈부심은 실제보다 약하게 그렸습니다'),
-         (26.4, 30.0, '보이저 1호가 있던 곳입니다\n지구는 화면 한가운데에 있습니다'),
-         (30.8, 37.6, '보이저의 망원 카메라만큼 화각을 좁힙니다'),
-         (39.0, 43.0, '네모 하나가 보이저 카메라의 한 화소입니다\n왼쪽 아래의 흐린 점은 달입니다'),
-         (43.8, 47.8, '보이저 1호가 찍은 사진의 같은 자리입니다\n카메라 안에서 빛이 번져 네 화소가 밝습니다'),
-         (50.4, 54.8, '빛줄기는 카메라 안에서 흩어진 햇빛입니다'),
-         (55.4, 60.8, '보라, 파랑, 초록 필터로 찍은 세 장을 겹친 사진입니다\n가장 밝은 빛줄기 위의 흰 점이 지구입니다')]
+sys.path.insert(0, str(pathlib.Path(__file__).parent.parent)); import captions
+WORDS = captions.load('pale-blue-dot')                                  # 자막은 index.html 의 문장
 def text(im, t, d):
     W, H = im.size; k = H / 1080; L = Image.new('RGBA', im.size, (0, 0, 0, 0)); D = ImageDraw.Draw(L); x = int(64*k)
     def put(y, s, z, a, **kw):
@@ -135,7 +129,9 @@ def text(im, t, d):
     a = span(t, .3, 1.2); put(H - 122*k, '지구까지 ' + man(d - g.RE), 32, .92*a); put(H - 78*k, '빛이 걸리는 시간 ' + light((d - g.RE) / g.C), 26, .75*a)
     for p, q, s in WORDS:
         a = span(t, p, p + .7) * (1 - span(t, q - .7, q))
-        if a > 0: put(64*k, s, 34, .92*a)
+        if a > 0: put(64*k, '\n'.join(s), 34, .92*a)
+    a = span(t, T['photo'] + .8, T['photo'] + 1.6)
+    if a > 0: D.text((W - x, H - 44*k), '실제 사진  NASA/JPL-Caltech', font=ImageFont.truetype(FONT, max(int(26*k), 7), index=2), fill=(236, 236, 232, int(220*a)), stroke_width=max(int(2.4*k), 1), stroke_fill=(0, 0, 0, int(190*a)), anchor='rs')
     return Image.alpha_composite(im.convert('RGBA'), L).convert('RGB')
 
 def render(t, W=1920, H=1080, words=True):
